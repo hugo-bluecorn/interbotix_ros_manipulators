@@ -38,13 +38,13 @@ using interbotix_xs_msgs::srv::RobotInfo;
 using sensor_msgs::msg::JointState;
 
 // globally available joint_states message
-JointState::SharedPtr g_joint_states = std::make_shared<JointState>();
+JointState::ConstSharedPtr g_joint_states = std::make_shared<JointState>();
 
 /**
  * @brief Joint state callback function
  * @param msg updated joint states
  */
-void joint_state_cb(JointState::SharedPtr msg)
+void joint_state_cb(JointState::ConstSharedPtr msg)
 {
   g_joint_states = msg;
 }
