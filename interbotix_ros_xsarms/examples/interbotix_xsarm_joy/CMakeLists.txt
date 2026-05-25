@@ -1,8 +1,8 @@
-cmake_minimum_required(VERSION 3.5)
+cmake_minimum_required(VERSION 3.14)
 project(interbotix_xsarm_joy)
 
 if(NOT CMAKE_CXX_STANDARD)
-  set(CMAKE_CXX_STANDARD 14)
+  set(CMAKE_CXX_STANDARD 20)
 endif()
 
 if(CMAKE_COMPILER_IS_GNUXX OR CMAKE_CXX_COMPILER_ID MATCHES "Clang")
@@ -22,8 +22,16 @@ set(ROS_DEPENDENCIES
   sensor_msgs
 )
 
+find_package(ament_index_cpp REQUIRED)
+
 add_executable(xsarm_joy src/xsarm_joy.cpp)
-ament_target_dependencies(xsarm_joy ${ROS_DEPENDENCIES})
+target_link_libraries(xsarm_joy
+  PRIVATE
+  ament_index_cpp::ament_index_cpp
+  ${interbotix_xs_msgs_TARGETS}
+  rclcpp::rclcpp
+  ${sensor_msgs_TARGETS}
+)
 
 install(
   TARGETS

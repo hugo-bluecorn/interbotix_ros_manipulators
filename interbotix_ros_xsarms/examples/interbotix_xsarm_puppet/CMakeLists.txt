@@ -1,8 +1,8 @@
-cmake_minimum_required(VERSION 3.5)
+cmake_minimum_required(VERSION 3.14)
 project(interbotix_xsarm_puppet)
 
 if(NOT CMAKE_CXX_STANDARD)
-  set(CMAKE_CXX_STANDARD 14)
+  set(CMAKE_CXX_STANDARD 20)
 endif()
 
 if(CMAKE_COMPILER_IS_GNUXX OR CMAKE_CXX_COMPILER_ID MATCHES "Clang")
@@ -25,10 +25,20 @@ include_directories(
 )
 
 add_executable(xsarm_puppet src/xsarm_puppet.cpp)
-ament_target_dependencies(xsarm_puppet ${ROS_DEPENDENCIES})
+target_link_libraries(xsarm_puppet
+  PRIVATE
+  ${interbotix_xs_msgs_TARGETS}
+  rclcpp::rclcpp
+  ${sensor_msgs_TARGETS}
+)
 
 add_executable(xsarm_puppet_single src/xsarm_puppet_single.cpp)
-ament_target_dependencies(xsarm_puppet_single ${ROS_DEPENDENCIES})
+target_link_libraries(xsarm_puppet_single
+  PRIVATE
+  ${interbotix_xs_msgs_TARGETS}
+  rclcpp::rclcpp
+  ${sensor_msgs_TARGETS}
+)
 
 install(
   TARGETS
